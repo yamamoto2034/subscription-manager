@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  サブスク管理アプリ：エントリーポイント
+  段階0の目的は「GitHub Pages で公開できること」と「push した変更が反映されること」の確認。
+  画面の中身は段階1以降で作るため、ここでは骨組み（各領域の置き場所）だけ用意している。
+-->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホでも等倍で表示するための指定（無いとPC幅で縮小表示される） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サブスク管理</title>
+  <!--
+    パスは「./」始まりの相対パスにしている。
+    GitHub Pages ではURLが https://ユーザー名.github.io/リポジトリ名/ になるため、
+    「/css/...」のような絶対パスだとリポジトリ名の部分が抜けて読み込めなくなる。
+  -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>サブスク管理</h1>
+  </header>
+
+  <main class="app-main">
+    <!-- 段階2で月額換算・当月支払額の合計を表示する領域 -->
+    <section id="summary" class="panel" aria-label="合計">
+      <p class="placeholder">合計表示（段階2で実装）</p>
+    </section>
+
+    <!-- 段階1で登録済みサブスクの一覧を表示する領域 -->
+    <section id="list" class="panel" aria-label="一覧">
+      <p class="placeholder">一覧表示（段階1で実装）</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <!-- main.js がビルド表示ラベルを差し込む。push 後に反映されたかの目印に使う -->
+    <small id="build-label"></small>
+  </footer>
+
+  <!--
+    type="module" で読み込む（ESモジュール）。
+    注意：モジュールは file:// で直接開くとブラウザのセキュリティ制限で動かない。
+    手元で確認するときはローカルサーバー経由で開くこと（README参照）。
+  -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

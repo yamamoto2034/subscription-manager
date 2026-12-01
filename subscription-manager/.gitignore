@@ -1,0 +1,23 @@
+# .gitignore：git で管理しない（＝GitHub に上げない）ファイルの指定
+# このリポジトリは公開リポジトリなので、「上げてはいけないもの」を先に除外しておく。
+
+# --- 個人データ（最重要） ---
+# 段階4で作る JSON 書き出し機能のファイル名を、このパターンに合わせる予定。
+# 誤って作業フォルダに保存しても、コミットされないようにするため。
+subscriptions-backup*.json
+*-backup.json
+/data/
+
+# --- OS が自動で作るファイル ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- エディタの個人設定 ---
+# 共有したい設定が出てきたら、そのファイルだけ除外対象から外す。
+.vscode/
+.idea/
+
+# --- Claude Code の個人用設定（共有用の CLAUDE.md は管理対象に含める） ---
+.claude/settings.local.json
+CLAUDE.local.md
